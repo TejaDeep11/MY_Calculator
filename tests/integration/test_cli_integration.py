@@ -1,4 +1,10 @@
+
+"""
+Integration Tests - CLI + Calculator Working 
+"""
+
 """Integration Tests - CLI + Calculator Working Together."""
+
 
 import subprocess
 import sys
@@ -10,11 +16,17 @@ class TestCLIIntegration:
     """Test CLI application integrating with calculator module."""
 
     def run_cli(self, *args):
+
+        """Helper method to run CLI and capture output"""
+        cmd = [sys.executable, "-m", "src.cli"] + list(args)
+        result = subprocess.run(cmd, capture_output=True, text=True, cwd=".")
+
         """Helper method to run CLI and capture output."""
         cmd = [sys.executable, '-m', 'src.CLI'] + list(args)
         result = subprocess.run(
             cmd, capture_output=True, text=True, cwd='.'
         )
+
         return result
 
     def test_cli_add_integration(self):

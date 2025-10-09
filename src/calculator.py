@@ -1,16 +1,13 @@
-"""
-Calculator Module - Basic arithmetic operations
-Students will extend this with more functions
-"""
+"""Calculator Module - Basic arithmetic operations."""
 
 
 def add(a, b):
-    """Add two numbers together"""
+    """Add two numbers together."""
     return a + b
 
 
 def subtract(a, b):
-    """Subtract b from a"""
+    """Subtract b from a."""
     return a - b
 
 
@@ -18,44 +15,31 @@ def multiply(a, b):
     """Multiply two numbers with input validation."""
     if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
         raise TypeError("Both arguments must be numbers")
+    return a * b
 
-    result = a * b
-
-    # print(f"Multiplying {a} × {b}")  # REMOVE or comment out this line
-    result = a * b
-    # print(f"Result: {result}")       # REMOVE or comment out this line
-
-    return result
 
 def divide(a, b):
     """Divide a by b with enhanced error handling."""
     if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
         raise TypeError("Division requires numeric inputs")
     if b == 0:
-        raise ValueError(f"Cannot divide {a} by zero - division by zero is undefined")
-
-    result = a / b
-
-    # print(f"Dividing {a} ÷ {b}")     # REMOVE or comment out this line
-    result = a / b
-    # print(f"Result: {result}")       # REMOVE or comment out this line
-
-    return result
+        raise ValueError(
+            f"Cannot divide {a} by zero - division by zero is undefined"
+        )
+    return a / b
 
 
 def power(a, b):
-    """Raise a to the power of b"""
+    """Raise a to the power of b."""
     return a**b
 
 
 def square_root(a):
-    """Calculate square root of a"""
+    """Calculate square root of a."""
     if a < 0:
         raise ValueError("Cannot calculate square root of negative number")
     return a**0.5
 
-
-# TODO: Students will add multiply, divide, power, sqrt functions
 
 if __name__ == "__main__":
     print("🧮 Calculator Module")
